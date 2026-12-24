@@ -322,7 +322,7 @@ static int isApexAround(pid_t target) {
     return 0;
 }
 
-static const char *whoIsThis(pid_t pid) {
+static const char *NewPhoneWhoDis(pid_t pid) {
     char path[64], buf[1024];
     const char *guess = NULL;
 
@@ -567,7 +567,7 @@ int main(int argc, char **argv) {
     if (cliMask & 64)  o.stateGlobal = cliO.stateGlobal;
     if (cliMask & 128) o.regFree     = cliO.regFree;
 
-    const char *launcher = whoIsThis(pid);
+    const char *launcher = NewPhoneWhoDis(pid);
     printf("target launcher=%s  pid=%d  libroblox=0x%llx  build=%s (ts=0x%llx)\n",
            launcher, (int)pid, (unsigned long long)base, o.ver, (unsigned long long)o.taskSched);
     fflush(stdout);
